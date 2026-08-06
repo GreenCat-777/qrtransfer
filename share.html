@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>Share — QR Beam</title>
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#0a0908" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="dot"></span> QR BEAM</div>
+    <a class="backlink" href="./index.html">‹ home</a>
+  </header>
+
+  <h1>Share a file</h1>
+  <p class="sub">Pick a file. Hold this screen up to the receiver's camera and keep it steady until the progress bar fills on their end.</p>
+
+  <div id="pickerCard" class="card">
+    <label class="filepick" id="filepickLabel" for="fileInput">
+      Tap to choose a file
+      <input type="file" id="fileInput" />
+    </label>
+  </div>
+
+  <div id="playerCard" style="display:none;">
+    <div class="qr-stage">
+      <span class="qr-frame-badge" id="frameBadge">—</span>
+      <canvas id="qrCanvas" width="300" height="300"></canvas>
+    </div>
+
+    <div class="progress-row">
+      <span id="progressLabel">frame 0 / 0</span>
+      <span id="loopLabel">loop 1</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="slider-row">
+      <label><span>Frame speed</span><span id="speedVal">130 ms</span></label>
+      <input type="range" id="speedSlider" min="60" max="400" step="10" value="130" />
+    </div>
+
+    <div class="controls-row">
+      <button id="playPauseBtn" class="primary">Pause</button>
+      <button id="restartBtn">Restart</button>
+    </div>
+    <button id="newFileBtn" style="width:100%;">Choose a different file</button>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="status-line" id="fileMeta">—</div>
+    </div>
+  </div>
+
+  <footer class="note">
+    Slower speed = more reliable scanning on older cameras. The sequence loops automatically so any missed frame gets resent.
+  </footer>
+</div>
+<script src="./vendor/qrcode.js"></script>
+<script src="./app.js"></script>
+<script src="./protocol.js"></script>
+<script src="./sender.js"></script>
+</body>
+</html>

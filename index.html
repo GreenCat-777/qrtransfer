@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>QR Beam — File Transfer</title>
+<meta name="description" content="Send files device-to-device via rapid animated QR codes. No internet, no pairing, no accounts." />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="QR Beam" />
+<meta name="theme-color" content="#0a0908" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="dot"></span> QR BEAM</div>
+  </header>
+
+  <h1>Beam files without the internet</h1>
+  <p class="sub">Turns any file into a rapid sequence of QR codes. Point two phones at each other — sender displays, receiver scans — and the file rebuilds itself. No wifi, no bluetooth pairing, no cloud.</p>
+
+  <a class="big-btn" href="./share.html">
+    <span class="icon">▲</span>
+    <span class="label">Share a file</span>
+    <span class="desc">Pick a file and beam it out as an animated QR code</span>
+  </a>
+
+  <a class="big-btn" href="./scan.html">
+    <span class="icon">▣</span>
+    <span class="label">Scan / Receive</span>
+    <span class="desc">Point your camera at a sender's screen to rebuild the file</span>
+  </a>
+
+  <div class="card">
+    <div class="status-line" style="margin-bottom:8px;">How it works</div>
+    <p class="sub" style="margin:0;">
+      The sender's screen cycles through a header code, then one code per data chunk, then an end code — on a loop. The receiver collects chunks as it sees them, in any order, across as many loops as needed, then verifies a checksum before saving. Best for files up to a few MB.
+    </p>
+  </div>
+
+  <footer class="note">
+    Install this page to your home screen for the full app experience — use your browser's "Add to Home Screen" / "Install App" option.
+  </footer>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>

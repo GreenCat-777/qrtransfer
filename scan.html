@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>Scan — QR Beam</title>
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#0a0908" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="dot"></span> QR BEAM</div>
+    <a class="backlink" href="./index.html">‹ home</a>
+  </header>
+
+  <h1>Scan / Receive</h1>
+  <p class="sub">Point the camera at the sender's screen and hold steady. Chunks fill in as they're seen — order doesn't matter.</p>
+
+  <div id="startCard" class="card">
+    <button id="startBtn" class="primary" style="width:100%;">Start camera</button>
+  </div>
+
+  <div id="scanCard" style="display:none;">
+    <div class="scan-stage">
+      <video id="video" playsinline muted autoplay></video>
+      <div class="scan-reticle"></div>
+      <div class="scan-hint" id="scanHint">waiting for header code…</div>
+    </div>
+
+    <div class="status-line" id="statusLine">no data yet</div>
+    <div class="progress-row">
+      <span id="progressLabel">0 / 0 chunks</span>
+      <span id="pctLabel">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="chunk-grid" id="chunkGrid"></div>
+
+    <div id="resultCard" class="card" style="display:none;">
+      <div class="status-line ok" id="resultLine">Done</div>
+      <button id="downloadBtn" class="primary" style="width:100%;">Save file</button>
+    </div>
+
+    <button id="resetBtn" style="width:100%;">Reset & scan a new file</button>
+  </div>
+
+  <canvas id="hiddenCanvas" style="display:none;"></canvas>
+
+  <footer class="note">
+    Verification uses a SHA-256 checksum carried in the header code — a file only saves once every chunk is confirmed to match.
+  </footer>
+</div>
+<script src="./vendor/jsQR.js"></script>
+<script src="./app.js"></script>
+<script src="./protocol.js"></script>
+<script src="./receiver.js"></script>
+</body>
+</html>
